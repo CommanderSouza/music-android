@@ -48,7 +48,7 @@ switch for split local devices. `.lrc` files beside the songs cannot be read wit
 
 ## Never tried
 
-A phone, a real server, Android Auto, Bluetooth, the equalizer, offload, 32-bit output, files from another app, an update that keeps the data, and
+Any of it on a phone. A real server, Android Auto, Bluetooth, the equalizer, offload, 32-bit output, files from another app, an update that keeps the data, and
 Escale really asking. TalkBack was not tried either. The pt-BR texts need his eye.
 
 ## Before the first release
