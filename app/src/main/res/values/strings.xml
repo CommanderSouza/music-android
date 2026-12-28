@@ -7,7 +7,6 @@
     <string name="more">More</string>
     <string name="cancel">Cancel</string>
     <string name="clear">Clear</string>
-    <string name="save">Save</string>
     <string name="delete">Delete</string>
     <string name="rename">Rename</string>
     <string name="create">Create</string>
@@ -36,7 +35,6 @@
     <!-- Empty -->
     <string name="no_permission">Music needs to see the audio files on this phone to play them.</string>
     <string name="allow">Allow</string>
-    <string name="allow_settings">Open Android\'s settings</string>
     <string name="no_songs">There is no music on this phone yet.</string>
     <string name="no_songs_server">This server has no music.</string>
     <string name="no_server_add">Add a server</string>
@@ -84,6 +82,8 @@
     <string name="queue_shuffled">In shuffled order. Turn shuffle off to move songs.</string>
     <string name="remove">Remove</string>
     <string name="move">Move</string>
+    <string name="cover">Cover</string>
+    <string name="this_song">This song</string>
     <string name="lyrics">Lyrics</string>
     <string name="no_lyrics">There are no lyrics for this song.</string>
     <string name="position">Position in the song</string>
@@ -199,5 +199,13 @@
     <plurals name="albums_count">
         <item quantity="one">%d album</item>
         <item quantity="other">%d albums</item>
+    </plurals>
+    <plurals name="artists_count">
+        <item quantity="one">%d artist</item>
+        <item quantity="other">%d artists</item>
+    </plurals>
+    <plurals name="genres_count">
+        <item quantity="one">%d genre</item>
+        <item quantity="other">%d genres</item>
     </plurals>
 </resources>

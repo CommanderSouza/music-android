@@ -64,6 +64,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import local.escale.theme.EscaleTheme
 import local.music.core.Song
+import java.io.File
 
 /** What the sheet over another app shows about the file that was opened. */
 data class Opened(val title: String = "", val artist: String = "", val picture: ImageBitmap? = null, val playing: Boolean = false, val duration: Long = 0, val error: Boolean = false, val song: Song? = null)
@@ -80,7 +81,7 @@ class OpenActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         val uri = intent.data ?: return finish()
         // Another app must not have this one read its own files to it
-        if (uri.scheme == ContentResolver.SCHEME_FILE && uri.path.orEmpty().startsWith(dataDir.path)) return finish()
+        if (uri.scheme == ContentResolver.SCHEME_FILE && File(uri.path.orEmpty()).canonicalFile.startsWith(dataDir.canonicalFile)) return finish()
         Library.init(this)
         val sources = DefaultMediaSourceFactory(DefaultDataSource.Factory(this, OkHttpDataSource.Factory(Http.client).setUserAgent(Http.AGENT)))
         val new = ExoPlayer.Builder(this).setAudioAttributes(Sound.ATTRIBUTES, true).setHandleAudioBecomingNoisy(true).setMediaSourceFactory(sources).build()

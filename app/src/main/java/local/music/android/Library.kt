@@ -159,7 +159,6 @@ object Library {
     /** Reads the phone's songs again. */
     fun refresh() {
         if (!Phone.allowed(context)) return
-        Covers.again()
         scope.launch {
             val read = withContext(Dispatchers.IO) {
                 try {
@@ -168,7 +167,9 @@ object Library {
                     null
                 }
             }
-            if (read != null) songs.value = read
+            if (read == null || read == songs.value) return@launch
+            Covers.again()
+            songs.value = read
         }
     }
 
@@ -198,7 +199,14 @@ object Library {
     val settings get() = _saved.value.settings
     val settingsFlow = _saved.map { it.settings }.distinctUntilChanged()
 
-    fun set(how: (Settings) -> Settings) = change { it.copy(settings = how(it.settings)) }
+    fun set(how: (Settings) -> Settings) {
+        change { it.copy(settings = how(it.settings)) }
+        early.edit().putBoolean("float", settings.float).apply()
+    }
+
+    /** What the player has to know when it is made, which can be before library.json was read. */
+    private val early by lazy { context.getSharedPreferences("early", Context.MODE_PRIVATE) }
+    val float get() = early.getBoolean("float", false)
 
     fun choose(source: String) {
         set { it.copy(source = source) }

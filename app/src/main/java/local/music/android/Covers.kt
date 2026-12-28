@@ -97,6 +97,11 @@ internal object Covers {
         }
     }
 
+    /** For the tests, which have no files to take pictures from. */
+    internal fun keep(cover: Cover, size: Int, bitmap: Bitmap) {
+        kept.put(name(cover, size), bitmap)
+    }
+
     /** Files have changed, and their pictures may have, too. */
     fun again() {
         kept.evictAll()

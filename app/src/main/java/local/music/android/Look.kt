@@ -131,7 +131,7 @@ fun Line(
 ) {
     if (icon != null) Sym(icon, tint = MaterialTheme.colorScheme.primary)
     start?.invoke()
-    Column(Modifier.weight(1f).padding(start = if (icon != null || start != null) 16.dp else 4.dp, end = 8.dp)) {
+    Column(Modifier.weight(1f).padding(start = if (icon != null || start != null) 16.dp else 4.dp, end = 16.dp)) {
         Text(title, style = MaterialTheme.typography.titleMedium)
         if (!detail.isNullOrEmpty()) Text(detail, style = MaterialTheme.typography.bodyMedium, color = if (wrong) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
     }

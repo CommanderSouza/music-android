@@ -70,6 +70,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -226,7 +227,7 @@ private fun Content(shown: Shown, source: String, order: Order, bottom: androidx
         is Shown.Songs -> {
             if (shown.songs.isEmpty()) return NoMusic(source)
             Lettered(shown.songs, order, bottom, { it.title }, header = {
-                Header(shown.songs.size, order, sorts, { new -> Library.set { it.copy(songs = new) } }) { Act(stringResource(R.string.shuffle), R.drawable.sym_shuffle) { playing.shuffle(shown.songs) } }
+                Header(pluralStringResource(R.plurals.songs_count, shown.songs.size, shown.songs.size), order, sorts, { new -> Library.set { it.copy(songs = new) } }) { Act(stringResource(R.string.shuffle), R.drawable.sym_shuffle) { playing.shuffle(shown.songs) } }
             }) { i, song, modifier -> SongRow(song, i, shown.songs.size, modifier) { playing.play(shown.songs, i, false) } }
         }
         is Shown.Albums -> {
@@ -234,7 +235,7 @@ private fun Content(shown: Shown, source: String, order: Order, bottom: androidx
             val grid = rememberLazyGridState()
             LaunchedEffect(order) { grid.scrollToItem(0) }
             LazyVerticalGrid(GridCells.Adaptive(150.dp), Modifier.fillMaxSize(), grid, around, horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                item(span = { GridItemSpan(maxLineSpan) }) { Header(shown.albums.size, order, sorts, { new -> Library.set { it.copy(albums = new) } }) }
+                item(span = { GridItemSpan(maxLineSpan) }) { Header(pluralStringResource(R.plurals.albums_count, shown.albums.size, shown.albums.size), order, sorts, { new -> Library.set { it.copy(albums = new) } }) }
                 items(shown.albums, key = { it.id }) { album -> Tile(album) { nav.open(album) } }
             }
         }
@@ -243,7 +244,8 @@ private fun Content(shown: Shown, source: String, order: Order, bottom: androidx
             if (shown.items.isEmpty()) return NoMusic(source)
             Lettered(shown.items, order, if (lists) bottom + 72.dp else bottom, { it.name }, header = {
                 val change: (Order) -> Unit = { new -> Library.set { if (nav.view == View.Artists) it.copy(artists = new) else it.copy(genres = new) } }
-                if (!lists) Header(shown.items.size, order, if (source == PHONE) listOf(Sort.Name, Sort.Plays) else listOf(Sort.Name), change)
+                val what = if (nav.view == View.Artists) R.plurals.artists_count else R.plurals.genres_count
+                if (!lists) Header(pluralStringResource(what, shown.items.size, shown.items.size), order, if (source == PHONE) listOf(Sort.Name, Sort.Plays) else listOf(Sort.Name), change)
             }) { i, item, modifier -> ItemRow(item, i, shown.items.size, modifier, onClick = { nav.open(item) }) }
         }
         is Shown.Results -> if (shown.found.none) Empty(R.drawable.sym_search, stringResource(R.string.no_results)) else LazyColumn(Modifier.fillMaxSize(), contentPadding = around, verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -283,9 +285,9 @@ private fun <T : Item> Lettered(items: List<T>, order: Order, bottom: androidx.c
 
 /** Over a list: how many there are, what to do with all of them, and how they are sorted. */
 @Composable
-private fun Header(count: Int, order: Order, sorts: List<Sort>, onOrder: (Order) -> Unit, action: (@Composable () -> Unit)? = null) = Row(Modifier.fillMaxWidth().padding(bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+private fun Header(count: String, order: Order, sorts: List<Sort>, onOrder: (Order) -> Unit, action: (@Composable () -> Unit)? = null) = Row(Modifier.fillMaxWidth().padding(bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
     if (action != null) action()
-    Text(count.toString(), Modifier.weight(1f).padding(horizontal = 16.dp), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.secondary)
+    Text(count, Modifier.weight(1f).padding(horizontal = 16.dp), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.secondary)
     var open by remember { mutableStateOf(false) }
     Box {
         TextButton({ open = true }, shape = MaterialTheme.shapes.small) {

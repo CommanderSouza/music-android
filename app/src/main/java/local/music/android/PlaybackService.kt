@@ -71,7 +71,8 @@ import kotlin.random.Random
 @OptIn(UnstableApi::class)
 class PlaybackService : MediaLibraryService() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
-    private lateinit var player: ExoPlayer
+    internal lateinit var player: ExoPlayer
+        private set
     private lateinit var session: MediaLibrarySession
     private val tree by lazy { Tree(this) }
     private val queueFile by lazy { AtomicFile(File(filesDir, "queue.json")) }
@@ -81,7 +82,7 @@ class PlaybackService : MediaLibraryService() {
         Library.init(this)
         val settings = Library.settings
         val sources = ResolvingDataSource.Factory(DefaultDataSource.Factory(this, OkHttpDataSource.Factory(Http.client).setUserAgent(Http.AGENT)), ::address)
-        player = ExoPlayer.Builder(this, Sound.Renderers(this, settings.float)).setAudioAttributes(Sound.ATTRIBUTES, true).setHandleAudioBecomingNoisy(true)
+        player = ExoPlayer.Builder(this, Sound.Renderers(this, Library.float)).setAudioAttributes(Sound.ATTRIBUTES, true).setHandleAudioBecomingNoisy(true)
             .setMediaSourceFactory(DefaultMediaSourceFactory(sources)).setWakeMode(C.WAKE_MODE_NETWORK).build()
         player.setShuffleOrder(QueueOrder(IntArray(0)))
         apply(settings)
@@ -126,7 +127,7 @@ class PlaybackService : MediaLibraryService() {
     /** The sound chip can only play a song as it is. What changes the sound, or looks at it, needs the processor. */
     private fun offload() {
         val settings = Library.settings
-        val on = settings.offload && !settings.skipSilence && !settings.bars && !settings.float && player.playbackParameters.let { it.speed == 1f && it.pitch == 1f }
+        val on = settings.offload && !settings.skipSilence && !settings.bars && !Library.float && player.playbackParameters.let { it.speed == 1f && it.pitch == 1f }
         val mode = if (on) AudioOffloadPreferences.AUDIO_OFFLOAD_MODE_ENABLED else AudioOffloadPreferences.AUDIO_OFFLOAD_MODE_DISABLED
         if (player.trackSelectionParameters.audioOffloadPreferences.audioOffloadMode == mode) return
         player.trackSelectionParameters = player.trackSelectionParameters.buildUpon().setAudioOffloadPreferences(AudioOffloadPreferences.Builder().setAudioOffloadMode(mode).build()).build()

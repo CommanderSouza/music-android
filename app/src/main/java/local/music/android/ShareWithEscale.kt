@@ -10,7 +10,9 @@ import local.escale.integration.EscaleProvider
 import local.music.core.Found
 import local.music.core.Item
 import local.music.core.Key
+import local.music.core.Kind
 import local.music.core.PHONE
+import local.music.core.Song
 
 /**
  * The library for Escale: `search` (the words in arg) with a `limit` for each kind of thing, and `cover` (a key in arg) with a `size`.
@@ -35,8 +37,8 @@ class ShareWithEscale : EscaleProvider() {
     private suspend fun item(key: Key): Item? {
         if (key.source != PHONE) return null
         val here = Library.phoneNow() ?: return null
-        return here.song(key.id).takeIf { key.kind == local.music.core.Kind.Song } ?: here.albums.takeIf { key.kind == local.music.core.Kind.Album }?.firstOrNull { it.id == key.id }
-            ?: here.artists.takeIf { key.kind == local.music.core.Kind.Artist }?.firstOrNull { it.id == key.id } ?: Library.playlists(PHONE).takeIf { key.kind == local.music.core.Kind.Playlist }?.firstOrNull { it.id == key.id }
+        return here.song(key.id).takeIf { key.kind == Kind.Song } ?: here.albums.takeIf { key.kind == Kind.Album }?.firstOrNull { it.id == key.id }
+            ?: here.artists.takeIf { key.kind == Kind.Artist }?.firstOrNull { it.id == key.id } ?: Library.playlists(PHONE).takeIf { key.kind == Kind.Playlist }?.firstOrNull { it.id == key.id }
     }
 
     companion object {
@@ -49,6 +51,7 @@ class ShareWithEscale : EscaleProvider() {
             putIntArray("kinds", IntArray(items.size) { items[it].kind.ordinal })
             putStringArray("titles", Array(items.size) { title(context, items[it]) })
             putStringArray("details", Array(items.size) { subtitle(context, items[it]) })
+            putStringArray("paths", Array(items.size) { (items[it] as? Song)?.path.orEmpty() })
             putBooleanArray("covers", BooleanArray(items.size) { items[it].cover != null })
         }
     }

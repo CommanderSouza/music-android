@@ -7,7 +7,6 @@
     <string name="more">Mais</string>
     <string name="cancel">Cancelar</string>
     <string name="clear">Limpar</string>
-    <string name="save">Salvar</string>
     <string name="delete">Excluir</string>
     <string name="rename">Renomear</string>
     <string name="create">Criar</string>
@@ -36,7 +35,6 @@
     <!-- Empty -->
     <string name="no_permission">O app precisa ver os arquivos de áudio deste celular para tocá-los.</string>
     <string name="allow">Permitir</string>
-    <string name="allow_settings">Abrir as configurações do Android</string>
     <string name="no_songs">Ainda não há músicas neste celular.</string>
     <string name="no_songs_server">Este servidor não tem músicas.</string>
     <string name="no_server_add">Adicionar servidor</string>
@@ -84,6 +82,8 @@
     <string name="queue_shuffled">Em ordem aleatória. Desligue-a para mover músicas.</string>
     <string name="remove">Remover</string>
     <string name="move">Mover</string>
+    <string name="cover">Capa</string>
+    <string name="this_song">Esta música</string>
     <string name="lyrics">Letra</string>
     <string name="no_lyrics">Não há letra para esta música.</string>
     <string name="position">Posição na música</string>
@@ -201,5 +201,15 @@
         <item quantity="one">%d álbum</item>
         <item quantity="many">%d de álbuns</item>
         <item quantity="other">%d álbuns</item>
+    </plurals>
+    <plurals name="artists_count">
+        <item quantity="one">%d artista</item>
+        <item quantity="many">%d de artistas</item>
+        <item quantity="other">%d artistas</item>
+    </plurals>
+    <plurals name="genres_count">
+        <item quantity="one">%d gênero</item>
+        <item quantity="many">%d de gêneros</item>
+        <item quantity="other">%d gêneros</item>
     </plurals>
 </resources>

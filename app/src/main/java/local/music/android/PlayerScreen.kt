@@ -150,7 +150,7 @@ fun PlayerScreen() {
                 Box {
                     SymButton(R.drawable.sym_more_vert, stringResource(R.string.more)) { open = true }
                     DropdownMenu(open, { open = false }, shape = MaterialTheme.shapes.medium) {
-                        if (song != null) DropdownMenuItem({ Text(stringResource(R.string.songs)) }, { open = false; nav.menu = Menu(song) }, leadingIcon = { Sym(R.drawable.sym_music_note) })
+                        if (song != null) DropdownMenuItem({ Text(stringResource(R.string.this_song)) }, { open = false; nav.menu = Menu(song) }, leadingIcon = { Sym(R.drawable.sym_music_note) })
                         DropdownMenuItem({ Text(stringResource(R.string.speed)) }, { open = false; speed = true }, leadingIcon = { Sym(R.drawable.sym_speed) })
                         DropdownMenuItem({ Text(stringResource(R.string.equalizer)) }, {
                             open = false
@@ -275,7 +275,7 @@ private fun Controls(song: Song) {
             Sym(icon, stringResource(name), tint = if (now.repeat == Player.REPEAT_MODE_OFF) off else on)
         }
     }
-    Names(listOf(R.drawable.sym_album to stringResource(R.string.songs), R.drawable.sym_lyrics to stringResource(R.string.lyrics), R.drawable.sym_queue_music to stringResource(R.string.queue)), nav.pane, Modifier.padding(bottom = 16.dp)) { nav.pane = it }
+    Names(listOf(R.drawable.sym_album to stringResource(R.string.cover), R.drawable.sym_lyrics to stringResource(R.string.lyrics), R.drawable.sym_queue_music to stringResource(R.string.queue)), nav.pane, Modifier.padding(bottom = 16.dp)) { nav.pane = it }
 }
 
 /** `FLAC · 44.1 kHz`, as far as it is known. */
