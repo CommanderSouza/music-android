@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Música</string>
+    <string name="music">Música</string>
+    <!-- Common -->
+    <string name="back">Voltar</string>
+    <string name="more">Mais</string>
+    <string name="cancel">Cancelar</string>
+    <string name="clear">Limpar</string>
+    <string name="save">Salvar</string>
+    <string name="delete">Excluir</string>
+    <string name="rename">Renomear</string>
+    <string name="create">Criar</string>
+    <string name="again">Tentar de novo</string>
+    <string name="show">Mostrar</string>
+    <string name="hide">Ocultar</string>
+    <string name="close">Fechar</string>
+    <!-- Views -->
+    <string name="home">Início</string>
+    <string name="songs">Músicas</string>
+    <string name="albums">Álbuns</string>
+    <string name="artists">Artistas</string>
+    <string name="genres">Gêneros</string>
+    <string name="playlists">Playlists</string>
+    <string name="search_hint">Buscar músicas</string>
+    <string name="phone">Celular</string>
+    <string name="source_change">Escolher de onde vem a música</string>
+    <string name="servers">Servidores</string>
+    <string name="settings">Configurações</string>
+    <string name="refresh">Atualizar</string>
+    <!-- Unknown -->
+    <string name="unknown_artist">Artista desconhecido</string>
+    <string name="unknown_album">Álbum desconhecido</string>
+    <string name="unknown_genre">Sem gênero</string>
+    <string name="favorites">Favoritas</string>
+    <!-- Empty -->
+    <string name="no_permission">O app precisa ver os arquivos de áudio deste celular para tocá-los.</string>
+    <string name="allow">Permitir</string>
+    <string name="allow_settings">Abrir as configurações do Android</string>
+    <string name="no_songs">Ainda não há músicas neste celular.</string>
+    <string name="no_songs_server">Este servidor não tem músicas.</string>
+    <string name="no_server_add">Adicionar servidor</string>
+    <string name="no_results">Nada tem todas essas palavras.</string>
+    <string name="no_entries">Esta playlist está vazia. Adicione músicas pelo menu ⋮ delas.</string>
+    <string name="no_favorites">As músicas com coração aparecem aqui.</string>
+    <string name="no_queue">Não há nada na fila.</string>
+    <!-- Shelves -->
+    <string name="shelf_played_lately">Tocados recentemente</string>
+    <string name="shelf_most_albums">Álbuns mais tocados</string>
+    <string name="shelf_most_artists">Artistas mais tocados</string>
+    <string name="shelf_most_genres">Gêneros mais tocados</string>
+    <string name="shelf_added">Adicionados recentemente</string>
+    <string name="shelf_random_albums">Alguns álbuns</string>
+    <string name="shelf_random_artists">Alguns artistas</string>
+    <string name="shelf_random_genres">Alguns gêneros</string>
+    <string name="shelf_random_songs">Algumas músicas</string>
+    <!-- Sorting -->
+    <string name="sort">Ordenar</string>
+    <string name="sort_name">Nome</string>
+    <string name="sort_artist">Artista</string>
+    <string name="sort_year">Ano</string>
+    <string name="sort_added">Adição</string>
+    <string name="sort_plays">Vezes tocada</string>
+    <string name="sort_up">Crescente</string>
+    <string name="sort_down">Decrescente</string>
+    <!-- Playing -->
+    <string name="play">Tocar</string>
+    <string name="pause">Pausar</string>
+    <string name="next">Próxima</string>
+    <string name="previous">Anterior</string>
+    <string name="shuffle">Aleatório</string>
+    <string name="shuffle_all">Tocar tudo em ordem aleatória</string>
+    <string name="shuffle_on">Ligar ordem aleatória</string>
+    <string name="shuffle_off">Desligar ordem aleatória</string>
+    <string name="repeat_all">Repetir tudo</string>
+    <string name="repeat_one">Repetir esta música</string>
+    <string name="repeat_off">Desligar repetição</string>
+    <string name="favorite_add">Adicionar às favoritas</string>
+    <string name="favorite_remove">Remover das favoritas</string>
+    <string name="play_next">Tocar a seguir</string>
+    <string name="queue_add">Adicionar à fila</string>
+    <string name="queue">Fila</string>
+    <string name="queue_clear">Limpar a fila</string>
+    <string name="queue_shuffled">Em ordem aleatória. Desligue-a para mover músicas.</string>
+    <string name="remove">Remover</string>
+    <string name="move">Mover</string>
+    <string name="lyrics">Letra</string>
+    <string name="no_lyrics">Não há letra para esta música.</string>
+    <string name="position">Posição na música</string>
+    <string name="speed">Velocidade e tom</string>
+    <string name="speed_label">Velocidade</string>
+    <string name="pitch_label">Tom</string>
+    <string name="pitch_follow">O tom acompanha a velocidade</string>
+    <string name="reset">Restaurar</string>
+    <string name="equalizer">Equalizador</string>
+    <string name="no_equalizer">Este celular não tem equalizador.</string>
+    <string name="bars">Barras do som</string>
+    <string name="info">Sobre o som</string>
+    <string name="added_next">Toca a seguir</string>
+    <string name="added_queue">Adicionada à fila</string>
+    <!-- Song menu -->
+    <string name="album_open">Ir para o álbum</string>
+    <string name="artist_open">Ir para o artista</string>
+    <string name="genre_open">Ir para o gênero</string>
+    <string name="playlist_add">Adicionar a uma playlist</string>
+    <string name="playlist_remove">Remover desta playlist</string>
+    <string name="share">Compartilhar o arquivo</string>
+    <!-- Playlists -->
+    <string name="playlist_new">Nova playlist</string>
+    <string name="playlist_name">Nome</string>
+    <string name="playlist_rename">Renomear playlist</string>
+    <string name="playlist_delete">Excluir playlist</string>
+    <string name="playlist_delete_ask">Excluir “%1$s”? As músicas continuam aqui.</string>
+    <string name="playlist_added">Adicionado a %1$s</string>
+    <!-- Pages -->
+    <string name="also_on">Também em</string>
+    <string name="disc">Disco %1$d</string>
+    <!-- Info -->
+    <string name="info_file">No arquivo</string>
+    <string name="info_out">Na saída</string>
+    <string name="info_format">Formato</string>
+    <string name="info_rate">Taxa de amostragem</string>
+    <string name="info_channels">Canais</string>
+    <string name="info_bitrate">Taxa de bits</string>
+    <string name="info_size">Tamanho</string>
+    <string name="info_place">Local</string>
+    <string name="info_device">Dispositivo</string>
+    <string name="info_way">Caminho</string>
+    <string name="info_way_chip">Direto pelo chip de som</string>
+    <string name="info_way_app">Decodificado pelo app</string>
+    <string name="info_nothing">Toque algo para ver como sai.</string>
+    <string name="info_resampled">A música tem %1$s e sai com %2$s, então é convertida.</string>
+    <string name="khz">%1$s kHz</string>
+    <string name="kbps">%1$d kbps</string>
+    <string name="device_speaker">Este celular</string>
+    <string name="device_wired">Fones de ouvido</string>
+    <string name="device_bluetooth">Bluetooth</string>
+    <string name="device_usb">USB</string>
+    <string name="device_other">Outro dispositivo</string>
+    <!-- Servers -->
+    <string name="server_add">Adicionar servidor</string>
+    <string name="server_edit">Servidor</string>
+    <string name="server_type_subsonic">Subsonic</string>
+    <string name="server_type_jellyfin">Jellyfin</string>
+    <string name="server_types">Subsonic serve para Navidrome, Gonic, Airsonic, Ampache e outros.</string>
+    <string name="server_name">Nome (opcional)</string>
+    <string name="server_url">Endereço</string>
+    <string name="server_user">Usuário</string>
+    <string name="server_password">Senha</string>
+    <string name="server_password_same">Senha (vazia para manter)</string>
+    <string name="server_plain">Enviar a própria senha</string>
+    <string name="server_plain_detail">Para servidores que recusam o login de outro jeito</string>
+    <string name="server_http">Sem https, outras pessoas na rede podem ver a senha.</string>
+    <string name="server_no_address">Isto não é um endereço web</string>
+    <string name="server_none">Ouça a música do seu próprio servidor: Subsonic, Navidrome, Jellyfin e outros.</string>
+    <string name="server_connect">Conectar</string>
+    <string name="server_connecting">Conectando</string>
+    <string name="server_connected">Conectado a %1$s</string>
+    <string name="server_delete_ask">Remover “%1$s” do app? Nada muda no servidor.</string>
+    <!-- Settings -->
+    <string name="set_playing">Reprodução</string>
+    <string name="set_look">Aparência</string>
+    <string name="set_library">Biblioteca</string>
+    <string name="set_offload">Economizar bateria</string>
+    <string name="set_offload_detail">Deixa o chip de som tocar sozinho. Pausa quando a velocidade, as barras ou o corte de silêncio precisam do processador.</string>
+    <string name="set_float">Som de 32 bits</string>
+    <string name="set_float_detail">Para arquivos com mais de 16 bits. Velocidade, tom e barras não funcionam com ele. Vale a partir da próxima abertura do player.</string>
+    <string name="set_silence">Pular silêncio</string>
+    <string name="set_silence_detail">Corta os trechos silenciosos</string>
+    <string name="set_stop">Parar com o app</string>
+    <string name="set_stop_detail">Encerra a música quando o app é removido dos recentes</string>
+    <string name="set_fullscreen">Tela cheia</string>
+    <string name="set_fullscreen_detail">Esconde as barras do Android</string>
+    <string name="set_bars_detail">Acompanham a música na página do player</string>
+    <string name="set_rescan">Procurar arquivos</string>
+    <string name="set_rescan_detail">Faz o Android percorrer as pastas de novo</string>
+    <string name="set_rescan_done">O Android está procurando. As músicas novas aparecem sozinhas.</string>
+    <string name="set_forget">Esquecer o que foi tocado</string>
+    <string name="set_forget_detail">Zera as contagens da página inicial</string>
+    <string name="set_forget_ask">As contagens de todas as músicas voltam a zero. Playlists e favoritas continuam.</string>
+    <string name="set_forget_do">Esquecer</string>
+    <!-- What went wrong -->
+    <string name="wrong_login">O servidor não aceita este usuário e senha</string>
+    <string name="wrong_gone">Não está mais lá</string>
+    <string name="wrong_no_server">Não há um servidor desse tipo neste endereço</string>
+    <string name="wrong_server">O servidor respondeu com um erro</string>
+    <string name="wrong_unreachable">Não foi possível alcançar o servidor</string>
+    <string name="wrong_insecure">A conexão não é segura, então não foi usada</string>
+    <string name="wrong_cut">A conexão caiu</string>
+    <string name="wrong_file">Não é possível tocar este arquivo</string>
+    <string name="wrong_song">Não é possível tocar “%1$s”</string>
+    <!-- Opened files -->
+    <string name="open_in_music">Abrir em Música</string>
+    <!-- Counts -->
+    <plurals name="songs_count">
+        <item quantity="one">%d música</item>
+        <item quantity="many">%d de músicas</item>
+        <item quantity="other">%d músicas</item>
+    </plurals>
+    <plurals name="albums_count">
+        <item quantity="one">%d álbum</item>
+        <item quantity="many">%d de álbuns</item>
+        <item quantity="other">%d álbuns</item>
+    </plurals>
+</resources>
