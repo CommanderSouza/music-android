@@ -153,7 +153,8 @@ class PhoneMusicTest {
             scenario.onActivity { Instrumentation().callActivityOnNewIntent(it, Intent(ask).setAction(MainActivity.ACTION_PLAY)) }
             val player = service.get().player
             wait { player.mediaItemCount == 2 && player.playWhenReady }
-            assertEquals("phone/song/12", player.currentMediaItem!!.mediaId)
+            // There is no sound behind these rows, so it may have gone on to the second one by now
+            assertEquals(listOf("phone/song/12", "phone/song/13"), List(2) { player.getMediaItemAt(it).mediaId })
             wait { shown("Queue") }
         }
     }
