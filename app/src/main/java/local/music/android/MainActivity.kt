@@ -31,6 +31,7 @@ import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
@@ -207,10 +208,11 @@ val LocalPlaying = staticCompositionLocalOf<Playing> { error("No player") }
 private fun Root(asked: SnapshotStateList<Screen>) {
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
+    val resources = LocalResources.current
     val nav = remember { Nav(scope, SnackbarHostState()) { reason(context, it) } }
     val playing = LocalPlaying.current
     LaunchedEffect(Unit) { Library.said.collect { nav.say(reason(context, it)) } }
-    LaunchedEffect(Unit) { Sound.failed.collect { nav.say(if (it.isEmpty()) context.getString(R.string.wrong_file) else context.getString(R.string.wrong_song, it)) } }
+    LaunchedEffect(Unit) { Sound.failed.collect { nav.say(if (it.isEmpty()) resources.getString(R.string.wrong_file) else resources.getString(R.string.wrong_song, it)) } }
     LaunchedEffect(asked.size) { while (asked.isNotEmpty()) nav.go(asked.removeAt(0)) }
     val hearts by Library.hearts.collectAsStateWithLifecycle()
     val changed by Library.changed.collectAsStateWithLifecycle()

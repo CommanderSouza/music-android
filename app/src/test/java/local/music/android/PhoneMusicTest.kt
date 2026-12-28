@@ -3,6 +3,7 @@ package local.music.android
 
 import android.Manifest
 import android.app.Application
+import android.app.Instrumentation
 import android.content.ComponentName
 import android.content.ContentProvider
 import android.content.ContentValues
@@ -14,17 +15,14 @@ import android.net.Uri
 import android.os.Bundle
 import android.os.Looper
 import android.provider.MediaStore.Audio.AudioColumns
-import android.view.View
-import android.view.ViewGroup
 import androidx.annotation.OptIn
-import androidx.compose.ui.node.RootForTest
-import androidx.compose.ui.semantics.SemanticsNode
-import androidx.compose.ui.semantics.SemanticsProperties
-import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.media3.common.C
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.session.MediaSessionService
+import androidx.test.core.app.ActivityScenario
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
@@ -32,14 +30,18 @@ import kotlinx.coroutines.CoroutineScope
 import local.music.core.Key
 import local.music.core.Kind
 import local.music.core.PHONE
+import org.junit.After
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
+import org.robolectric.android.controller.ServiceController
 import org.robolectric.annotation.Config
+import java.time.Duration
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -52,6 +54,8 @@ import kotlin.test.assertTrue
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class, sdk = [36])
 class PhoneMusicTest {
+    @get:Rule
+    val screen = createEmptyComposeRule()
     private val app = RuntimeEnvironment.getApplication()
 
     /** Android's list, with only what the test needs in each row. */
@@ -74,6 +78,15 @@ class PhoneMusicTest {
         Library.refresh()
         wait { Library.phone.value?.songs?.size == rows.size }
     }
+
+    private val services = mutableListOf<ServiceController<PlaybackService>>()
+
+    /** The player's service. A session of a test that failed would be in the way of the next one. */
+    private fun service() = Robolectric.buildService(PlaybackService::class.java).create().also { services += it }
+    private fun end() = services.onEach { it.destroy() }.clear()
+
+    @After
+    fun tearDown() = end()
 
     /** Lets the main thread work until [done]. */
     private fun wait(done: () -> Boolean) {
@@ -130,26 +143,24 @@ class PhoneMusicTest {
 
     @Test
     fun `the app starts, and opens what Escale asks for`() {
-        val service = Robolectric.buildService(PlaybackService::class.java).create()
+        val service = service()
         shadowOf(app).setComponentNameAndServiceForBindService(ComponentName(app, PlaybackService::class.java), service.get().onBind(Intent(MediaSessionService.SERVICE_INTERFACE)))
         val ask = Intent(app, MainActivity::class.java).setAction(MainActivity.ACTION_OPEN).putExtra(MainActivity.EXTRA_ID, "phone/album/6")
-        val activity = Robolectric.buildActivity(MainActivity::class.java, ask).setup()
-        fun texts(node: SemanticsNode): List<String> = node.config.getOrNull(SemanticsProperties.Text).orEmpty().map { it.text } + node.children.flatMap(::texts)
-        fun shown(view: View): List<String> = if (view is RootForTest) texts(view.semanticsOwner.unmergedRootSemanticsNode) else if (view is ViewGroup) (0 until view.childCount).flatMap { shown(view.getChildAt(it)) } else emptyList()
-        wait { "Terra" in shown(activity.get().window.decorView) }
-        // And plays what it says, through the same door as every other controller
-        activity.newIntent(Intent(app, MainActivity::class.java).setAction(MainActivity.ACTION_PLAY).putExtra(MainActivity.EXTRA_ID, "phone/album/6"))
-        val player = service.get().player
-        wait { player.mediaItemCount == 2 && player.playWhenReady }
-        assertEquals("phone/song/12", player.currentMediaItem!!.mediaId)
-        wait { "Queue" in shown(activity.get().window.decorView) }
-        activity.pause().stop().destroy()
-        service.destroy()
+        ActivityScenario.launch<MainActivity>(ask).use { scenario ->
+            fun shown(text: String) = screen.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
+            wait { shown("Terra") }
+            // And plays what it says, through the same door as every other controller
+            scenario.onActivity { Instrumentation().callActivityOnNewIntent(it, Intent(ask).setAction(MainActivity.ACTION_PLAY)) }
+            val player = service.get().player
+            wait { player.mediaItemCount == 2 && player.playWhenReady }
+            assertEquals("phone/song/12", player.currentMediaItem!!.mediaId)
+            wait { shown("Queue") }
+        }
     }
 
     @Test
     fun `a shuffled queue starts with the chosen song and leaves none out`() {
-        val service = Robolectric.buildService(PlaybackService::class.java).create()
+        val service = service()
         val player = service.get().player
         val songs = (1..30).map { Library.phone.value!!.song("11")!!.copy(id = "$it") }
         Library.remember(songs)
@@ -176,20 +187,19 @@ class PhoneMusicTest {
         player.shuffleModeEnabled = true
         shadowOf(Looper.getMainLooper()).idle()
         assertEquals(9, player.order().first())
-        service.destroy()
     }
 
     @Test
     fun `the queue is back after a restart`() {
-        val first = Robolectric.buildService(PlaybackService::class.java).create()
+        val first = service()
         shadowOf(Looper.getMainLooper()).idle()
         val songs = Library.phone.value!!.songs
         first.get().player.setMediaItems(songs.map { it.toMediaItem(app) }, 1, 42_000)
         first.get().player.repeatMode = Player.REPEAT_MODE_ALL
-        shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(2))
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(2))
         wait { java.io.File(app.filesDir, "queue.json").exists() }
-        first.destroy()
-        val second = Robolectric.buildService(PlaybackService::class.java).create()
+        end()
+        val second = service()
         val player = second.get().player
         wait { player.mediaItemCount == songs.size }
         assertEquals(1, player.currentMediaItemIndex)
@@ -197,7 +207,6 @@ class PhoneMusicTest {
         assertEquals(Player.REPEAT_MODE_ALL, player.repeatMode)
         assertFalse(player.playWhenReady, "it waits to be asked")
         assertNotNull(Key.parse(player.currentMediaItem!!.mediaId))
-        second.destroy()
     }
 
     private companion object {

@@ -64,6 +64,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -138,6 +139,7 @@ fun PlayerScreen() {
     val nav = LocalNav.current
     val playing = LocalPlaying.current
     val context = LocalContext.current
+    val resources = LocalResources.current
     val song = playing.now.song
     var speed by remember { mutableStateOf(false) }
     var info by remember { mutableStateOf(false) }
@@ -160,7 +162,7 @@ fun PlayerScreen() {
                                         .putExtra(AudioEffect.EXTRA_AUDIO_SESSION, Sound.session.value).putExtra(AudioEffect.EXTRA_CONTENT_TYPE, AudioEffect.CONTENT_TYPE_MUSIC)
                                 )
                             } catch (_: ActivityNotFoundException) {
-                                nav.say(context.getString(R.string.no_equalizer))
+                                nav.say(resources.getString(R.string.no_equalizer))
                             }
                         }, leadingIcon = { Sym(R.drawable.sym_equalizer) })
                         DropdownMenuItem({ Text(stringResource(R.string.info)) }, { open = false; info = true }, leadingIcon = { Sym(R.drawable.sym_info) })

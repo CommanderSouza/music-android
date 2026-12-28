@@ -20,6 +20,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
@@ -41,6 +42,7 @@ fun SettingsScreen() {
 fun ColumnScope.SettingsContent(settings: Settings, servers: List<Server>) {
     val nav = LocalNav.current
     val context = LocalContext.current
+    val resources = LocalResources.current
     var forgetting by remember { mutableStateOf(false) }
     Section(stringResource(R.string.set_playing)) {
         row { SwitchLine(stringResource(R.string.set_offload), stringResource(R.string.set_offload_detail), settings.offload, R.drawable.sym_battery_saver) { on -> Library.set { it.copy(offload = on) } } }
@@ -57,7 +59,7 @@ fun ColumnScope.SettingsContent(settings: Settings, servers: List<Server>) {
         row {
             Line(stringResource(R.string.set_rescan), stringResource(R.string.set_rescan_detail), R.drawable.sym_folder, onClick = {
                 Library.rescan()
-                nav.say(context.getString(R.string.set_rescan_done))
+                nav.say(resources.getString(R.string.set_rescan_done))
             })
         }
         row { Line(stringResource(R.string.set_forget), stringResource(R.string.set_forget_detail), R.drawable.sym_history, onClick = { forgetting = true }) }
@@ -90,6 +92,7 @@ private val Server.Type.title get() = if (this == Server.Type.Subsonic) R.string
 fun ServerScreen(id: String?) {
     val nav = LocalNav.current
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     val old = remember(id) { Library.saved.value.servers.firstOrNull { it.id == id } }
     var type by rememberSaveable { mutableStateOf(old?.type ?: Server.Type.Subsonic) }
@@ -114,7 +117,7 @@ fun ServerScreen(id: String?) {
                 val server = Server(old?.id ?: UUID.randomUUID().toString(), name.trim().ifEmpty { address.substringAfter("://").substringBefore('/').substringBefore(':') }, type, address, user.trim(), old?.secret.orEmpty(), plain && type == Server.Type.Subsonic)
                 val greeting = Library.keep(server, password.takeIf { it.isNotEmpty() || old == null })
                 nav.stack.removeAll { it is Screen.Server || it == Screen.Servers || it == Screen.Settings }
-                nav.say(context.getString(R.string.server_connected, greeting))
+                nav.say(resources.getString(R.string.server_connected, greeting))
             } catch (e: IOException) {
                 error = reason(context, e)
             }

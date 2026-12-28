@@ -49,6 +49,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
@@ -200,6 +201,7 @@ fun SongMenuContent(menu: Menu) {
     val nav = LocalNav.current
     val playing = LocalPlaying.current
     val context = LocalContext.current
+    val resources = LocalResources.current
     val hearts by Library.hearts.collectAsStateWithLifecycle()
     val song = remember(menu, hearts) { Library.known(menu.song.key.toString()) ?: menu.song }
     fun does(what: () -> Unit): () -> Unit = { nav.menu = null; what() }
@@ -212,8 +214,8 @@ fun SongMenuContent(menu: Menu) {
         Heart(song)
     }
     Section {
-        row { Line(stringResource(R.string.play_next), icon = R.drawable.sym_playlist_play, onClick = does { playing.add(listOf(song), true); nav.say(context.getString(R.string.added_next)) }) }
-        row { Line(stringResource(R.string.queue_add), icon = R.drawable.sym_queue_music, onClick = does { playing.add(listOf(song), false); nav.say(context.getString(R.string.added_queue)) }) }
+        row { Line(stringResource(R.string.play_next), icon = R.drawable.sym_playlist_play, onClick = does { playing.add(listOf(song), true); nav.say(resources.getString(R.string.added_next)) }) }
+        row { Line(stringResource(R.string.queue_add), icon = R.drawable.sym_queue_music, onClick = does { playing.add(listOf(song), false); nav.say(resources.getString(R.string.added_queue)) }) }
         row { Line(stringResource(R.string.playlist_add), icon = R.drawable.sym_playlist_add, onClick = does { nav.choosing = listOf(song) }) }
         val entry = menu.entry
         if (menu.playlist != null && entry != null) row { Line(stringResource(R.string.playlist_remove), icon = R.drawable.sym_remove, onClick = does { Library.take(menu.playlist, entry) }) }
@@ -240,14 +242,14 @@ fun Heart(song: Song, enabled: Boolean = true) = SymButton(
 @Composable
 fun ChoosePlaylist(songs: List<Song>) {
     val nav = LocalNav.current
-    val context = LocalContext.current
+    val resources = LocalResources.current
     val source = songs.first().source
     val here = remember(songs) { songs.filter { it.source == source } }
     val lists = load(source) { Library.playlists(source) }
     var naming by remember { mutableStateOf(false) }
     if (naming) return NameDialog(stringResource(R.string.playlist_new), "", stringResource(R.string.create), { nav.choosing = null }) {
         Library.create(source, it, here)
-        nav.say(context.getString(R.string.playlist_added, it))
+        nav.say(resources.getString(R.string.playlist_added, it))
     }
     AlertDialog(
         { nav.choosing = null },
@@ -261,7 +263,7 @@ fun ChoosePlaylist(songs: List<Song>) {
                     Choice(name, if (list.favorites) R.drawable.sym_favorite else R.drawable.sym_queue_music) {
                         nav.choosing = null
                         Library.add(list, here)
-                        nav.say(context.getString(R.string.playlist_added, name))
+                        nav.say(resources.getString(R.string.playlist_added, name))
                     }
                 }
             }
