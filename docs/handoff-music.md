@@ -46,6 +46,15 @@ switch for split local devices. `.lrc` files beside the songs cannot be read wit
 4. `Secrets` and `network.xml`.
 5. `Phone.read`: track and disc numbers, album artists and unknown names as Android gives them on LineageOS.
 
+## Test build 1, 2026-12-31
+
+He asked for APKs to try: `music-test-1.apk`, the debug build `local.music.android.debug` with Android's debug mode off, as that makes an app slow, signed with a key made for the test (`adb run-as` needs a normal debug build,
+and one signed with another key goes on only after this one is removed). It follows **the Escale he has
+at home**, 0.27.0: `EscaleTheme.kt` is the copy of Camera and Files, in which a debug app asks the Escale that is the home screen. A release asks as before; take it into Escale's reference copy, or drop it here.
+That Escale knows nothing of this app yet, so its widgets and search wait for `duet/companions`. Besides, a row without an action no longer swallows taps (`Line` in `Look.kt`), which Files had on a phone. All tests of the app passed again.
+
+Started for the first time, on an emulator (Android 16, x86-64, very slow). It starts, finds songs that are copied onto the phone while it is open, and plays them: session, notification and sound are there. Everything else below still holds.
+
 ## Never tried
 
 Any of it on a phone. A real server, Android Auto, Bluetooth, the equalizer, offload, 32-bit output, files from another app, an update that keeps the data, and
